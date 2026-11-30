@@ -1,0 +1,19 @@
+{
+  "config": {
+    "batch": 32,
+    "embedding": "learned",
+    "family": "bow",
+    "heads": 2,
+    "lr": 0.001,
+    "opt": "rmsprop",
+    "pos": true,
+    "rep": "idf",
+    "warm": false,
+    "width": 64
+  },
+  "epochs": 3,
+  "name": "C3_tfidf",
+  "protocol": "9542207f715caef92b81321846064cf1974b8deec6a5c7cf845378a7185722e9",
+  "seed": 2026,
+  "threshold": 0.5
+}

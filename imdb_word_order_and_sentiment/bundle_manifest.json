@@ -1,0 +1,8 @@
+{
+  "features.joblib": "6046c089d2f91c8917efe5487d2c09e3aa8db9a815910867a34aa4e4d4c93eba",
+  "imdb_review_inference.py": "8e04ff7ef6d2188614be44ff1dd1582e530cb3e37a366157a1aaf52b690b5330",
+  "model_spec.json": "1ef64a8d73db89c6c4393ed4cf4d2204d081555a0f476926ac55a03ec251c5f3",
+  "selection.json": "0f486b1547f609cde6ec49bf0b07a20c69388c6ffc18e5913191389763dccf47",
+  "software.json": "9f548d42b6470e640ffcaa6ceadaccc1b6ae4fdc191e633595a452aecfba0a5b",
+  "weights.pt": "210454e63672ab0b0b898a7a5b8e91eb396de39fae071ef7245e9b513a6724d6"
+}
