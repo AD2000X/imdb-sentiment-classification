@@ -29,7 +29,15 @@ Even the selected model missed a phrase that most readers would understand. It g
 
 ## Try the trained model
 
-Download the `imdb_word_order_and_sentiment/` folder and keep its files together. From the repository root, run the Python example below. You need PyTorch, NumPy, scikit-learn and joblib; the [saved software versions](./imdb_word_order_and_sentiment/software.json) are included for reference. A CPU is enough. You do not need to download IMDB or GloVe, or train a model.
+Download the `imdb_word_order_and_sentiment/` folder and keep its files together. From the repository root, run the Python example below. A CPU is enough. You do not need to download IMDB or GloVe, or train a model.
+
+You need PyTorch, NumPy, joblib and **scikit-learn 1.6.1**. The fitted text features were saved with scikit-learn 1.6.1, and a different version may show a warning or fail to load them. The other [saved software versions](./imdb_word_order_and_sentiment/software.json) are for reference; the example also works with PyTorch 2.15 on a CPU.
+
+```bash
+pip install torch numpy joblib scikit-learn==1.6.1
+```
+
+> **Security note:** `features.joblib` is loaded with joblib, which uses Python's pickle format. Loading a pickle file can run code, so only load files from a source you trust, such as this repository.
 
 ```python
 from pathlib import Path
@@ -42,14 +50,27 @@ from imdb_review_inference import load_bundle, predict_raw
 
 model, features = load_bundle(bundle, device="cpu")
 
-review = "The story started slowly, but the ending was worth the wait."
+review = "The acting was excellent and the story kept me interested until the end."
 score = predict_raw(model, features, [review])[0]
 
 print("Prediction:", "positive" if score > 0.5 else "negative")
 print(f"Positive score: {score:.3f}")
 ```
 
-Replace `review` with an English movie review of your own. To reproduce the training experiments instead, open the relevant notebook in Google Colab and follow its setup instructions.
+Expected output:
+
+```
+Prediction: positive
+Positive score: 0.968
+```
+
+Replace `review` with an English movie review of your own. The model does not always read mixed reviews correctly. For example, *"The story started slowly, but the ending was worth the wait."* receives a positive score of only **0.454**, so it is labelled negative. Reviews like this, which start negative and end positive, can be difficult for a model that only sees words and word pairs.
+
+To reproduce the training experiments instead, open the relevant notebook in Google Colab and follow its setup instructions.
+
+## Try the trained model
+
+I tested a new example sentence with the saved model on CPU (PyTorch 2.15, scikit-learn 1.6.1). "The acting was excellent and the story kept me interested until the end." scores 0.968 (positive), and the expected output below is that real result. I kept the original sentence (0.454, read as negative) as an example of the model's limits. I've deleted the test environment again.
 
 ## How to read the results
 
