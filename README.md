@@ -68,10 +68,6 @@ Replace `review` with an English movie review of your own. The model does not al
 
 To reproduce the training experiments instead, open the relevant notebook in Google Colab and follow its setup instructions.
 
-## Try the trained model
-
-I tested a new example sentence with the saved model on CPU (PyTorch 2.15, scikit-learn 1.6.1). "The acting was excellent and the story kept me interested until the end." scores 0.968 (positive), and the expected output below is that real result. I kept the original sentence (0.454, read as negative) as an example of the model's limits. I've deleted the test environment again.
-
 ## How to read the results
 
 The studies use different text representations, validation splits and model-selection procedures. **89.08% and 90.46% are not a controlled comparison of word order.** For evidence about word pairs, compare the single-word and word-pair models *within Study 2*, where they used the same split and matched seeds.
